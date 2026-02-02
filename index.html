@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    
+    <title>Oblivious Restaurant Menu</title>
+    <!-- font-awesome -->
+    <link
+      rel="stylesheet"
+      href="min.css"
+    />
+ 
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <!-- styles -->
+    <link rel="stylesheet" href="min.css" />
+  </head>
+  <body>
+       <header>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Oblivious Restaurant</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">user</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">owner</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+       </header>            
+    <section class="menu">
+      <!-- title -->
+      <div class="title">
+        <h2>Oblivious Restaurant Menu</h2>
+        <div class="underline"></div>
+      </div>
+
+      <!-- filter buttons -->
+      <div class="btn-container">
+      </div>
+      <!-- menu items -->
+      
+      <div class="section-center">
+        <!-- single item -->
+        <article class="menu-item">
+          <img src="menuItems/chickenpicatta.png" alt="menu item" class="photo" />
+          <div class="item-info">
+            <header>
+              <h4>Chicken Picatta</h4>
+              <h4 class="price">150 LE</h4>
+            </header>
+            <p class="item-text">
+                Chicken cutlet in creamy mushroom and caramelized onion sauce served with fettuccine cream pasta.
+            </p>
+          </div>
+        </article>
+        <!-- end of single item -->
+        <!-- single item -->
+        <article class="menu-item">
+          <img src="menuItems/roastedpeach.png" alt="Roasted Peach and Honey Comb" class="photo" />
+          <div class="item-info">
+            <header>
+              <h4>Roasted Peach and Honey Comb</h4>
+              <h4 class="price">85 LE</h4>
+            </header>
+            <p class="item-text">
+                Roasted peaches with honeycomb crumbles and vanilla ice cream.
+            </p>
+          </div>
+        </article>
+        <!-- end of single item -->
+        <!-- single item -->
+        <article class="menu-item">
+          <img src="menuItems/eggflorentinesand.png" alt="Egg Florentine Sandwich" class="photo" />
+          <div class="item-info">
+            <header>
+              <h4>Eggs Florentine Sandwich</h4>
+              <h4 class="price">110 LE</h4>
+            </header>
+            <p class="item-text">
+                Poached eggs, hollandaise sauce, beef bacon and spinach on a sour dough bun with a side of mix greens and homemade fries.
+            </p>
+          </div>
+        </article>
+        <!-- end of single item -->
+          <!-- single item -->
+          <article class="menu-item">
+            <img src="menuItems/latte.png" alt="Latte" class="photo" />
+            <div class="item-info">
+              <header>
+                <h4>Spanish Latte</h4>
+                <h4 class="price">45 LE</h4>
+              </header>
+              <p class="item-text">
+                Freshly brewed coffee slowly poured onto a layer of sweetened condensed milk and topped with frothed milk. Flavour added to your taste.              </p>
+            </div>
+          </article>
+          <!-- end of single item -->
+      </div>
+    </section>
+    <section>
+
+    </section id="h"> 
+    <div class="form-container">
+    <h2>إضافة منتج جديد</h2> 
+    <form action="/upload" method="POST" enctype="multipart/form-data">      
+        <div class="form-group">
+            <label for="product-name"> title </label>
+            <input type="text" id="product-name" name="name" placeholder="example:Spanish Latte" required>
+        </div>
+
+            <label for="product-price">price"</label>
+            <input type="number" id="product-price" name="price" step="0.01" placeholder="0.00" required>
+        </div>
+
+        <div class="form-group">
+            <label for="product-desc">description</label>
+            <textarea id="product-desc" name="description" rows="4" placeholder="write the description" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="image-upload">image </label>
+            <div class="file-input-wrapper">
+                <input type="file" id="image-upload" name="image" accept="image/*" required onchange="previewImage(event)">
+            </div>
+             
+            <img id="image-preview" src="#" alt="معاينة الصورة" style="display:none; max-width: 100%; margin-top: 10px; border-radius: 8px;"> 
+          </div>
+          <div class="form-group">
+                 <div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    category: 
+  </button>
+  <ul class="dropdown-menu dropdown-menu-dark">
+    <li><a class="dropdown-item active" href="#" id="b">breakfast</a></li>
+    <li><a class="dropdown-item" href="#" id="s">soup</a></li>
+    <li><a class="dropdown-item" href="#" id="l">lunch</a></li>
+    <li><a class="dropdown-item" href="#" id="de">desserts</a></li>
+     <li><a class="dropdown-item" href="#" id="dr">Drinks</a></li>
+  </ul>
+</div>
+       </div>
+        <div class="form-group">
+<button type="button" class="btn btn-danger">add</button>
+<button type="button" class="btn btn-warning">delete</button>
+        </div>
+        </form>
+      </div>
+      
+        </section>
+      
+    <script src="app.js"></script>
+  </body>
+</html>
